@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="เกมฝึกสมองภาษาไทยสำหรับผู้สูงอายุ"><title>ลานสมอง</title>
+<style>
+:root{font:125%/1.55 system-ui,"Tahoma",sans-serif;color:#17352b;background:#f7f8ef}*{box-sizing:border-box}body{margin:0}button,select{font:inherit}button,select,a{touch-action:manipulation}button,select{border:1px solid #86978c;border-radius:13px;background:white;color:#17352b;padding:.48rem .85rem;min-height:48px}button{cursor:pointer}button:hover:not(:disabled){filter:brightness(.94)}:focus-visible{outline:3px solid #aa4a1c;outline-offset:4px}a{color:#125a40}header{background:#fff;border-bottom:1px solid #d7e1d5}.wrap{width:min(1100px,94%);margin:auto}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:.65rem 0}nav{display:flex;gap:.35rem;flex-wrap:wrap}.brand{font-weight:800;color:#164c37;text-decoration:none;font-size:1.25rem}.brand span{display:inline-grid;place-items:center;background:#daf0bf;border-radius:12px;width:2rem;height:2rem;margin-right:.35rem}.nav{border-color:transparent;background:transparent}.nav[aria-current=page]{background:#e2efda}main{padding:1.35rem 0 2rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.22}h2{font-size:1.45rem}h3{font-size:1.15rem}.hero{background:#163f30;color:white;border-radius:1.35rem;padding:clamp(1.15rem,4vw,2.6rem);position:relative;overflow:hidden;isolation:isolate}.hero p{color:#f0f6e7;max-width:29rem}.motif{position:absolute;z-index:-1;right:-.1rem;top:-3.5rem;width:24rem;height:18rem;transform:rotate(-20deg);opacity:.45;background:radial-gradient(ellipse 14% 23% at 53% 62%,#e8ad71 98%,transparent),radial-gradient(ellipse 14% 23% at 66% 40%,#9bc68a 98%,transparent),radial-gradient(ellipse 14% 23% at 78% 67%,#d9eda2 98%,transparent),radial-gradient(ellipse 12% 19% at 91% 45%,#96c489 98%,transparent)}.section{margin-top:1.35rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}.card,.panel{background:white;border:1px solid #d7e1d5;border-radius:1rem;padding:.9rem}.card{display:flex;flex-direction:column;align-items:flex-start}.card p{flex:1}.icon{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.7rem;margin-bottom:.5rem;font-size:1.4rem;font-weight:800;line-height:1;white-space:nowrap;background:var(--tint,#e2efda)}.icon--sequence{font-size:.86rem}.primary{background:#20583e;color:white;border-color:#20583e;font-weight:700}.hero button{background:#e0edb3;color:#143526;border:0;margin-top:.35rem}.muted{color:#486257}.note{background:#e9f0df;padding:.75rem 1rem;border-radius:.75rem;margin-top:.8rem}.toolbar,.choices,.settings{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}.settings label{display:grid;gap:.25rem}.prompt{font-size:clamp(1.25rem,4vw,2rem);font-weight:750;margin:.75rem 0}.math{font-size:clamp(2rem,7vw,3.5rem)}.choices button{flex:1 1 8rem}.stats{display:flex;gap:.55rem 1.2rem;flex-wrap:wrap;font-weight:700}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;max-width:29rem}.board button{font-size:1.45rem;padding:.25rem;min-height:3rem}.board .matched{background:#dfedcc;color:#17352b}.board button:disabled{opacity:1}.visual{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;width:min(100%,20rem);height:10rem;background:#edf3e7;border-radius:.8rem;font-size:2rem;margin:.5rem 0}.result{font-size:1.6rem;font-weight:800}.log{padding-left:1.3rem}.log li{padding:.3rem 0}footer{border-top:1px solid #d7e1d5;padding:.75rem 0;color:#486257}details{margin:.65rem 0}summary{cursor:pointer;font-weight:700}[hidden]{display:none!important}@media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:510px){.grid{grid-template-columns:1fr}.motif{opacity:.22}nav{width:100%}.nav{padding:.35rem .45rem}.card{padding:.8rem}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="#home"><span aria-hidden="true">✦</span>ลานสมอง</a><nav aria-label="เมนูหลัก"><button class="nav" data-page="home">เลือกเกม</button><button class="nav" data-page="history">คะแนนของฉัน</button><button class="nav" data-page="research">งานวิจัย</button><button id="zoom" aria-pressed="false">ตัวอักษรใหญ่ขึ้น</button></nav></div></header>
+<main class="wrap" id="main">
+<section id="home"><div class="hero"><div class="motif" aria-hidden="true"></div><h1 tabindex="-1">ขยับสมองวันละนิด</h1><p>ลับความคิด ฝึกความจำ และลองมองโลกผ่านมุมของคนอื่น เลือกเกมแล้วเล่นในจังหวะของคุณ</p><button id="quick">เริ่มเกมคิดเลข</button></div><div class="section"><h2>วันนี้อยากเล่นอะไร</h2><div class="grid" id="cards"></div></div></section>
+<section id="play" hidden><button data-page="home">กลับไปเลือกเกม</button><div class="panel section"><h1 id="gameTitle" tabindex="-1"></h1><p id="intro"></p><div id="setup"><div class="settings" id="settings"></div><button class="primary" id="start">เริ่มเล่น</button></div><div id="session" hidden><div class="stats"><span id="progress"></span><span id="timer"></span></div><div id="exercise"></div><p class="note" id="feedback" role="status" hidden></p><div class="toolbar"><button class="primary" id="next" hidden>ข้อต่อไป</button><button id="stop">จบรอบนี้</button></div></div><div id="end" hidden><p class="result" id="result" tabindex="-1"></p><p id="resultNote"></p><div class="toolbar"><button class="primary" id="again">เล่นรอบใหม่</button><button data-page="history">ดูคะแนนของฉัน</button></div></div></div></section>
+<section id="history" hidden><h1 tabindex="-1">คะแนนของฉัน</h1><div class="panel"><p>บันทึกบนเบราว์เซอร์นี้ ดูย้อนหลังได้ 50 รอบล่าสุด คะแนนใช้ติดตามการเล่นของคุณ</p><p id="historySummary"></p><ol id="log" class="log"></ol></div></section>
+<section id="research" hidden><h1 tabindex="-1">เกมฝึกสมองกับงานวิจัย</h1><div class="panel"><h2>งานวิจัย ACTIVE พบอะไร</h2><p>การติดตามผู้ใหญ่อายุ 65 ปีขึ้นไปเป็นเวลา 20 ปี พบว่ากลุ่มที่ฝึกประมวลผลภาพอย่างรวดเร็วและได้ฝึกเสริมตามโปรแกรม มีอัตราการได้รับการวินิจฉัยภาวะสมองเสื่อมต่ำกว่ากลุ่มควบคุมในเชิงสัมพัทธ์ประมาณ 25% (HR 0.75, ช่วงความเชื่อมั่น 95% 0.59–0.95) ผลนี้อ้างอิงข้อมูลการวินิจฉัยจาก Medicare</p><p><a href="https://doi.org/10.1002/trc2.70197">อ่านงานวิจัย Coe และคณะ (2026)</a> · <a href="https://www.nih.gov/news-events/news-releases/cognitive-speed-training-over-weeks-may-delay-diagnosis-dementia-over-decades">อ่านสรุปจาก NIH</a></p><h2>เกมในเว็บนี้ใช้หลักการใด</h2><p>เกม «ตาไวสองจุด» ใช้หลักการสังเกตสิ่งที่อยู่กลางภาพและรอบภาพในเวลาเดียวกัน เกมนี้เป็นแบบฝึกที่สร้างขึ้นใหม่ ยังไม่มีการทดลองทางคลินิกว่าช่วยลดความเสี่ยงภาวะสมองเสื่อมหรือโรคอัลไซเมอร์</p><p>เกมคิดเลข จับคู่ จำตำแหน่ง และต่อลำดับ ให้ฝึกทักษะตามโจทย์ คะแนนเกมใช้ดูความคืบหน้าในการเล่นเท่านั้น เกม «เข้าใจกันต่างวัย» เป็นกิจกรรมฝึกมองหลายมุมและสื่อสาร</p><details><summary>MBTI ใช้คุยกันอย่างไร</summary><p>MBTI แบ่งความชอบเป็นสี่คู่ ได้แก่ E/I, S/N, T/F และ J/P ใช้เป็นคำชวนคุยว่าคนแต่ละคนชอบสื่อสารหรือทํางานแบบใด แล้วฟังคำตอบของเขาโดยตรง</p></details></div></section>
+</main><footer><div class="wrap">ลานสมอง · เกมฝึกทักษะและกิจกรรมสันทนาการ</div></footer><script>
+'use strict';
+const $ = id => document.getElementById(id);
+const get = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem('laan-' + key)) ?? fallback; }
+  catch { return fallback; }
+};
+const put = (key, value) => {
+  try { localStorage.setItem('laan-' + key, JSON.stringify(value)); return true; }
+  catch { return false; }
+};
+const rand = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+function shuffle(values) {
+  const copy = [...values];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = rand(0, i);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+const games = {
+  math: ['คิดเลขเพลิน', 'ตอบโจทย์บวก ลบ หรือคูณ เลือกจับเวลา 60 วินาที หรือเล่น 10 ข้อตามจังหวะของคุณ', '+ −', '#deefbe'],
+  match: ['เปิดไพ่จับคู่', 'เปิดไพ่ทีละสองใบ แล้วจดจำตำแหน่งเพื่อหาภาพที่เหมือนกัน', '✿', '#ffe4ca'],
+  sequence: ['ตัวเลขถัดไป', 'สังเกตรูปแบบของตัวเลข แล้วเลือกตัวเลขตัวถัดไป', '1 2 ?', '#e8e4fd'],
+  recall: ['จำช่องให้ได้', 'จำตำแหน่งของดาว เมื่อดาวหายไป ให้เลือกช่องที่เคยมีดาว', '★', '#dceffa'],
+  visual: ['ตาไวสองจุด', 'ดูรูปตรงกลางและจำตำแหน่งดาวที่ขอบพร้อมกัน จากนั้นตอบทั้งสองอย่าง', '◈', '#f5e7c3'],
+  social: ['เข้าใจกันต่างวัย', 'เลือกวิธีรับมือกับสถานการณ์ในชีวิตจริง แล้วอ่านเกร็ดเรื่อง MBTI การสื่อสาร และโลกออนไลน์', '☏', '#f9dce4']
+};
+const stories = [
+  ['หลานอ่านข้อความแล้วเงียบ แต่ยังไม่เลยเวลานัด คุณจะทำอย่างไร?', 'รอสักพัก แล้วถามเวลาที่สะดวกคุย', ['ส่งข้อความเดิมติดกันหลายครั้ง','สรุปว่าหลานไม่อยากคุย'], 'การอ่านแล้วเงียบอาจเกิดจากหลายเหตุผล หากเรื่องเร่งด่วน ลองบอกเวลาและสิ่งที่ต้องการให้ชัด'],
+  ['เพื่อนบอกว่าตัวเองเป็น I ใน MBTI เขาปฏิเสธงานเลี้ยงใหญ่ คุณจะชวนอย่างไร?', 'ถามว่าชอบเจอกลุ่มเล็กหรือคุยแบบไหน', ['สรุปว่าเขาไม่ชอบพบใคร','เลิกชวนเขาทุกกิจกรรม'], 'E/I ใช้คุยเรื่องความชอบในการใช้พลังงานและพักผ่อน คนที่ชอบอยู่เงียบ ๆ ก็อาจสนุกกับการพบเพื่อน'],
+  ['หลานเสนอไอเดียกว้าง ๆ แต่คุณอยากเห็นตัวอย่างก่อน จะคุยอย่างไร?', 'ถามให้ยกตัวอย่าง แล้วคุยต่อเรื่องภาพรวม', ['บอกว่าไอเดียนั้นใช้ไม่ได้ทันที','ให้หลานเลิกเสนอทางเลือกใหม่'], 'S/N ใน MBTI ใช้ชวนคุยว่าชอบเริ่มจากข้อมูลรูปธรรมหรือภาพรวม เราเลือกใช้ได้ทั้งสองอย่างตามสถานการณ์'],
+  ['คนในบ้านให้ความสำคัญกับความรู้สึก แต่อีกคนอยากเทียบตัวเลือกตามหลักเกณฑ์ จะคุยต่ออย่างไร?', 'ถามทั้งเหตุผลและผลกระทบต่อคนที่เกี่ยวข้อง', ['ให้คนหนึ่งตัดสินแทนทุกคน','ตีความว่าคนใช้เหตุผลไม่ห่วงใคร'], 'T/F ใน MBTI ชวนคุยว่ามักให้น้ำหนักกับหลักเกณฑ์หรือคุณค่าที่เกี่ยวกับผู้คน แต่ทุกคนใช้เหตุผลและใส่ใจผู้อื่นได้'],
+  ['คุณชอบวางแผนเที่ยวล่วงหน้า แต่เพื่อนชอบเลือกหน้างาน จะตกลงกันอย่างไร?', 'จองส่วนที่จำเป็น แล้วเหลือเวลาว่างไว้เลือกด้วยกัน', ['วางแผนทุกนาทีโดยไม่ถาม','ยกเลิกการจองทุกอย่าง'], 'J/P ใน MBTI เป็นภาษาชวนคุยเรื่องความชอบต่อการจัดแผนหรือเปิดทางเลือก ลองตกลงเฉพาะสิ่งที่ทั้งคู่ต้องการ'],
+  ['มีข้อความอ้างว่าเป็นหลาน ขอให้โอนเงินทันที คุณจะทำอย่างไร?', 'โทรหาเบอร์เดิมที่เคยใช้ติดต่อหลาน', ['โอนก่อนแล้วค่อยถาม','กดลิงก์ในข้อความเพื่อพิสูจน์ตัวตน'], 'เมื่อมีคำขอผิดปกติ ให้ยืนยันตัวตนผ่านช่องทางที่คุณรู้จักอยู่แล้ว'],
+  ['หลานขอให้ลบรูปเขาที่คุณลง คุณจะตอบอย่างไร?', 'ลบรูปและถามก่อนลงในครั้งถัดไป', ['บอกว่าคนในครอบครัวไม่ต้องขอ','ย้ายรูปไปลงในอีกกลุ่มทันที'], 'คนแต่ละคนตั้งขอบเขตเรื่องรูปถ่ายต่างกัน การถามก่อนแชร์ช่วยให้เจ้าของรูปเลือกได้'],
+  ['คนรุ่นใหม่ใช้คำที่คุณไม่คุ้นในกลุ่มครอบครัว คุณจะทำอย่างไร?', 'ถามความหมายด้วยความอยากรู้', ['สรุปว่าใช้คำตามกระแสอย่างเดียว','บอกให้หยุดใช้ทันที'], 'คำเดียวกันอาจสื่ออารมณ์ต่างกันตามกลุ่มและบริบท การถามช่วยลดการเดา'],
+  ['หลานดูเหนื่อยหลังเล่าเรื่องงาน คุณอยากช่วย ควรเริ่มอย่างไร?', 'ถามว่าอยากให้ฟังหรืออยากช่วยคิดทางออก', ['เสนอทางแก้ทันที','เล่าเรื่องของตัวเองแทน'], 'บางครั้งคนอยากให้รับฟังก่อน ลองสะท้อนสั้น ๆ ว่าได้ยินความรู้สึกอะไร แล้วถามว่าต้องการอะไร'],
+  ['ญาติแชร์ข่าวในกลุ่มครอบครัวแต่ไม่มีที่มา คุณจะทำอย่างไร?', 'ตรวจแหล่งที่มาและวันที่ก่อนส่งต่อ', ['ส่งต่อเพราะมาจากคนคุ้นเคย','ดูเฉพาะจำนวนคนกดถูกใจ'], 'ความนิยมไม่ยืนยันความถูกต้อง ลองหาแหล่งต้นทางและตรวจว่าข่าวยังเป็นปัจจุบัน']
+];
+let game, state, clock, delay, routeToken = 0;
+let historyRows = get('scores', []);
+let previousMath = get('math', []);
+function button(label, action) {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.textContent = label;
+  el.addEventListener('click', action);
+  return el;
+}
+function cancel() {
+  clearInterval(clock);
+  clearTimeout(delay);
+  routeToken++;
+  state = null;
+}
+function setZoom(on) {
+  document.documentElement.style.fontSize = on ? '150%' : '';
+  $('zoom').setAttribute('aria-pressed', on);
+  $('zoom').textContent = on ? 'ขนาดตัวอักษรปกติ' : 'ตัวอักษรใหญ่ขึ้น';
+}
+setZoom(get('zoom', false));
+$('zoom').onclick = () => {
+  const on = $('zoom').getAttribute('aria-pressed') !== 'true';
+  put('zoom', on);
+  setZoom(on);
+};
+function navigate(page) {
+  const hash = '#' + page;
+  if (location.hash === hash) showRoute();
+  else location.hash = hash;
+}
+function showRoute() {
+  cancel();
+  const requested = location.hash.slice(1);
+  const gamePage = Object.hasOwn(games, requested);
+  const page = gamePage ? 'play' : ['history', 'research'].includes(requested) ? requested : 'home';
+  for (const id of ['home','play','history','research']) $(id).hidden = id !== page;
+  for (const el of document.querySelectorAll('nav [data-page]')) {
+    if (el.dataset.page === (gamePage ? 'home' : page)) el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
+  }
+  if (gamePage) {
+    game = requested;
+    prepare();
+  }
+  if (page === 'history') renderHistory();
+  $(page).querySelector('h1').focus({preventScroll:true});
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showRoute);
+document.querySelectorAll('[data-page]').forEach(el => el.onclick = () => navigate(el.dataset.page));
+$('quick').onclick = () => navigate('math');
+for (const [id, [title, description, icon, tint]] of Object.entries(games)) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.style.setProperty('--tint', tint);
+  card.innerHTML = '<div class="icon" aria-hidden="true"></div><h3></h3><p></p>';
+  const badge = card.querySelector('.icon');
+  if (id === 'sequence') badge.classList.add('icon--sequence');
+  badge.textContent = icon;
+  card.querySelector('h3').textContent = title;
+  card.querySelector('p').textContent = description;
+  const launch = button('เล่นเกม', () => navigate(id));
+  launch.className = 'primary';
+  launch.setAttribute('aria-label','เล่นเกม ' + title);
+  card.append(launch);
+  $('cards').append(card);
+}
+function select(label, id, options) {
+  const group = document.createElement('label');
+  group.textContent = label;
+  const field = document.createElement('select');
+  field.id = id;
+  for (const [value, name] of options) field.add(new Option(name, value));
+  group.append(field);
+  $('settings').append(group);
+}
+function prepare() {
+  $('gameTitle').textContent = games[game][0];
+  $('intro').textContent = games[game][1];
+  $('setup').hidden = false;
+  $('session').hidden = true;
+  $('end').hidden = true;
+  $('settings').replaceChildren();
+  if (game === 'math') select('เวลา', 'mode', [['timed','จับเวลา 60 วินาที'],['relaxed','ไม่จับเวลา']]);
+  if (game !== 'social') select('ระดับ', 'level', [['easy','สบาย ๆ'],['hard','ท้าทาย']]);
+}
+$('again').onclick = () => { prepare(); $('start').focus(); };
+$('start').onclick = () => {
+  cancel();
+  const timed = $('mode')?.value === 'timed';
+  const hard = $('level')?.value === 'hard';
+  state = {score:0, answered:0, timed, hard, used:new Set(), board:[], attempts:0, open:[], locked:false};
+  state.limit = ({social:5, recall:6, visual:8, match:hard ? 8 : 4})[game] ?? 10;
+  if (game === 'social') {
+    const recent = get('stories', []);
+    const ids = stories.map((_, i) => i);
+    state.stories = [...shuffle(ids.filter(i => !recent.includes(i))), ...shuffle(ids.filter(i => recent.includes(i)))].slice(0, state.limit);
+    put('stories', state.stories);
+  }
+  $('setup').hidden = true;
+  $('session').hidden = false;
+  $('timer').textContent = '';
+  if (timed) {
+    state.deadline = performance.now() + 60000;
+    $('timer').textContent = 'เหลือ 60 วินาที';
+    clock = setInterval(() => {
+      const seconds = Math.max(0, Math.ceil((state.deadline - performance.now()) / 1000));
+      $('timer').textContent = 'เหลือ ' + seconds + ' วินาที';
+      if (seconds === 0) finish();
+    }, 150);
+  }
+  if (game === 'match') startMatch();
+  else round();
+};
+function stats() {
+  $('progress').textContent = game === 'match'
+    ? 'จับคู่ได้ ' + state.score + ' / ' + state.limit + ' · เปิด ' + state.attempts + ' ครั้ง'
+    : 'ตอบถูก ' + state.score + ' / ' + state.answered + ' ข้อที่ตอบ';
+}
+function prompt(label, math = false) {
+  const heading = document.createElement('h2');
+  heading.className = 'prompt' + (math ? ' math' : '');
+  heading.textContent = label;
+  heading.tabIndex = -1;
+  $('exercise').append(heading);
+  heading.focus({preventScroll:true});
+}
+function message(text) {
+  $('feedback').hidden = false;
+  $('feedback').textContent = text;
+}
+function options(labels, action) {
+  const row = document.createElement('div');
+  row.className = 'choices';
+  labels.forEach(label => row.append(button(label, (event) => {
+    row.querySelectorAll('button').forEach(el => { el.disabled = true; });
+    action(label, event);
+  })));
+  $('exercise').append(row);
+}
+function mark(correct, feedback) {
+  if (!state) return;
+  if (state.timed && performance.now() >= state.deadline) { finish(); return; }
+  state.answered++;
+  state.score += Number(correct);
+  stats();
+  message(feedback);
+  $('next').hidden = false;
+  $('next').textContent = !state.timed && state.answered >= state.limit ? 'ดูคะแนน' : 'ข้อต่อไป';
+  $('next').focus({preventScroll:true});
+}
+function numericChoices(answer) {
+  const choices = new Set([answer]);
+  for (const offset of shuffle([-5,-4,-3,-2,-1,1,2,3,4,5])) {
+    if (answer + offset >= 0) choices.add(answer + offset);
+    if (choices.size === 4) break;
+  }
+  return shuffle(choices);
+}
+function mathQuestion() {
+  const pool = [];
+  const high = state.hard ? 30 : 15;
+  for (let a = 2; a <= high; a++) {
+    for (let b = 2; b <= a; b++) {
+      pool.push([a + ' + ' + b, a+b], [a + ' − ' + b, a-b]);
+      if (state.hard && a <= 12) pool.push([a + ' × ' + b, a*b]);
+    }
+  }
+  const fresh = pool.filter(([key]) => !state.used.has(key) && !previousMath.includes(key));
+  const unused = fresh.length ? fresh : pool.filter(([key]) => !state.used.has(key));
+  const candidates = unused.length ? unused : pool.filter(([key]) => !previousMath.includes(key));
+  const [key, answer] = candidates[rand(0,candidates.length-1)];
+  state.used.add(key);
+  previousMath = [...previousMath, key].slice(-100);
+  put('math', previousMath);
+  return [key + ' = ?', answer];
+}
+function sequenceQuestion() {
+  let label, answer;
+  do {
+    const first = rand(1,25), step = rand(2,9);
+    const values = Array.from({length:5}, (_, i) => state.hard ? first + step*i + i*i : first + step*i);
+    answer = values.pop();
+    label = values.join(' · ') + ' · ?';
+  } while (state.used.has(label));
+  state.used.add(label);
+  return [label, answer];
+}
+function round() {
+  if (!state) return;
+  if ((!state.timed && state.answered >= state.limit) || (state.timed && performance.now() >= state.deadline)) { finish(); return; }
+  $('exercise').replaceChildren();
+  $('feedback').hidden = true;
+  $('next').hidden = true;
+  stats();
+  if (game === 'visual') { visual(); return; }
+  if (game === 'recall') { recall(); return; }
+  if (game === 'social') {
+    const [question, answer, wrong, fact] = stories[state.stories[state.answered]];
+    prompt(question);
+    options(shuffle([answer, ...wrong]), choice => mark(choice === answer,
+      (choice === answer ? 'เหมาะกับสถานการณ์นี้ · ' : 'ลองวิธีนี้ · ' + answer + ' · ') + fact));
+    return;
+  }
+  const [question, answer] = game === 'math' ? mathQuestion() : sequenceQuestion();
+  prompt(question, true);
+  options(numericChoices(answer), choice => mark(choice === answer,
+    choice === answer ? 'ถูกต้อง!' : 'คำตอบคือ ' + answer));
+}
+$('next').onclick = round;
+$('stop').onclick = finish;
+const tiles = [['🌸','ดอกไม้'],['🍊','ส้ม'],['🐟','ปลา'],['🌙','พระจันทร์'],['🐘','ช้าง'],['🍉','แตงโม'],['🍄','เห็ด'],['☂️','ร่ม'],['🍇','องุ่น'],['🍍','สับปะรด'],['🐢','เต่า'],['🌻','ทานตะวัน']];
+function startMatch() {
+  $('exercise').replaceChildren();
+  $('feedback').hidden = true;
+  $('next').hidden = true;
+  const pool = shuffle(tiles).slice(0,state.limit);
+  state.board = shuffle([...pool,...pool]);
+  prompt('เปิดไพ่สองใบเพื่อหาคู่');
+  const board = document.createElement('div');
+  board.className = 'board';
+  state.board.forEach(([symbol,name], i) => {
+    const el = button('?', () => {
+      if (state.locked || el.disabled || state.open.includes(i)) return;
+      el.textContent = symbol;
+      el.setAttribute('aria-label', 'ไพ่ ' + (i+1) + ' ' + name);
+      state.open.push(i);
+      if (state.open.length < 2) return;
+      state.attempts++;
+      const [first, second] = state.open;
+      if (state.board[first] === state.board[second]) {
+        for (const index of state.open) {
+          board.children[index].disabled = true;
+          board.children[index].classList.add('matched');
+        }
+        state.open = [];
+        state.score++;
+        stats();
+        if (state.score === state.limit) finish();
+        else {
+          message('เจอคู่แล้ว!');
+          board.querySelector('button:not(:disabled)').focus();
+        }
+        return;
+      }
+      state.locked = true;
+      stats();
+      message('ลองจำตำแหน่งไว้ แล้วเปิดคู่ใหม่');
+      delay = setTimeout(() => {
+        for (const index of state.open) {
+          board.children[index].textContent = '?';
+          board.children[index].setAttribute('aria-label', 'เปิดไพ่ใบที่ ' + (index+1));
+        }
+        state.open = [];
+        state.locked = false;
+      }, 1050);
+    });
+    el.setAttribute('aria-label', 'เปิดไพ่ใบที่ ' + (i+1));
+    board.append(el);
+  });
+  $('exercise').append(board);
+  stats();
+}
+function recall() {
+  const count = state.hard ? 3 : 2;
+  const cells = Array.from({length:12}, (_, i) => i);
+  let target, key;
+  do {
+    target = shuffle(cells).slice(0,count);
+    key = [...target].sort((a,b)=>a-b).join(',');
+  } while (state.used.has(key));
+  state.used.add(key);
+  prompt('จำตำแหน่งดาว ' + count + ' ดวง');
+  const board = document.createElement('div');
+  board.className = 'board';
+  const chosen = new Set();
+  cells.forEach(i => {
+    const el = button(target.includes(i) ? '★' : '·', () => {
+      chosen.add(i);
+      el.textContent = '✓';
+      el.disabled = true;
+      if (chosen.size < count) { board.querySelector('button:not(:disabled)').focus(); return; }
+      const correct = target.every(i => chosen.has(i));
+      for (const [index, item] of Array.from(board.children).entries()) {
+        item.disabled = true;
+        item.textContent = target.includes(index) ? '★' : '·';
+        if (target.includes(index)) item.classList.add('matched');
+      }
+      mark(correct, correct ? 'จำได้ครบ!' : 'ดาวแสดงตำแหน่งคำตอบ');
+    });
+    el.disabled = true;
+    el.setAttribute('aria-label', 'ช่องที่ ' + (i+1) + (target.includes(i) ? ' มีดาว' : ''));
+    board.append(el);
+  });
+  $('exercise').append(board);
+  delay = setTimeout(() => {
+    $('exercise').querySelector('h2').textContent = 'เลือก ' + count + ' ช่องที่เคยมีดาว';
+    Array.from(board.children).forEach((el,i) => {
+      el.textContent = String(i+1);
+      el.disabled = false;
+      el.setAttribute('aria-label', 'เลือกช่องที่ ' + (i+1));
+    });
+  }, state.hard ? 2800 : 4000);
+}
+function visual() {
+  const symbols = [['●','วงกลม'],['▲','สามเหลี่ยม'],['■','สี่เหลี่ยม']];
+  const slots = [[1,'บน'],[3,'ซ้าย'],[5,'ขวา'],[7,'ล่าง']];
+  let symbol, slot, key;
+  do {
+    symbol = symbols[rand(0,2)];
+    slot = slots[rand(0,3)];
+    key = symbol[0] + slot[0];
+  } while (state.used.has(key));
+  state.used.add(key);
+  prompt('มองตรงกลาง แล้วสังเกตดาวรอบ ๆ');
+  const show = button('แสดงภาพ', () => {
+    show.remove();
+    const board = document.createElement('div');
+    board.className = 'visual';
+    board.setAttribute('role','img');
+    board.setAttribute('aria-label', symbol[1] + ' ตรงกลาง ดาวอยู่ด้าน' + slot[1]);
+    for (let i=0;i<9;i++) {
+      const item = document.createElement('span');
+      item.textContent = i === 4 ? symbol[0] : i === slot[0] ? '★' : '';
+      board.append(item);
+    }
+    $('exercise').append(board);
+    delay = setTimeout(() => {
+      board.remove();
+      prompt('รูปตรงกลางคืออะไร?');
+      options(shuffle(symbols.map(s => s[1])), first => {
+        $('exercise').replaceChildren();
+        prompt('ดาวอยู่ด้านไหน?');
+        options(shuffle(slots.map(s => s[1])), second => {
+          const correct = first === symbol[1] && second === slot[1];
+          if (correct) state.streak = (state.streak ?? 0) + 1;
+          else state.streak = 0;
+          mark(correct, correct ? 'ถูกทั้งสองอย่าง!' : 'ตรงกลางคือ' + symbol[1] + ' ดาวอยู่ด้าน' + slot[1]);
+        });
+      });
+    }, Math.max(480, (state.hard ? 1150 : 2150) - (state.streak ?? 0)*180));
+  });
+  show.className = 'primary';
+  $('exercise').append(show);
+}
+function finish() {
+  if (!state) return;
+  const total = game === 'match' ? state.limit : state.answered;
+  const row = {
+    game, score:state.score, total, date:Date.now(),
+    mode:game === 'social' ? '' : (state.hard ? 'ท้าทาย' : 'สบาย ๆ'),
+    timed:state.timed, attempts:state.attempts
+  };
+  const played = game === 'match' ? row.attempts > 0 : row.total > 0;
+  let saved = true;
+  if (played) {
+    historyRows = [row, ...historyRows].slice(0,50);
+    saved = put('scores', historyRows);
+  }
+  cancel();
+  $('session').hidden = true;
+  $('end').hidden = false;
+  $('result').textContent = played ? scoreText(row) : 'รอบนี้ยังไม่มีคะแนน';
+  $('resultNote').textContent = played ? (saved ? 'บันทึกผลรอบนี้แล้ว' : 'ดูคะแนนได้ในหน้านี้ เบราว์เซอร์ไม่สามารถบันทึกข้ามการเปิดเว็บได้') : 'เริ่มรอบใหม่ได้ทุกเมื่อ';
+  $('result').focus();
+}
+function scoreText(row) {
+  return row.game === 'match'
+    ? 'จับคู่ได้ ' + row.score + ' / ' + row.total + ' คู่ · เปิด ' + row.attempts + ' ครั้ง'
+    : 'ตอบถูก ' + row.score + ' / ' + row.total + ' ข้อที่ตอบ';
+}
+function renderHistory() {
+  $('log').replaceChildren();
+  $('historySummary').textContent = historyRows.length ? 'มีผลการเล่น ' + historyRows.length + ' รอบ' : 'ยังไม่มีผลการเล่น';
+  for (const row of historyRows) {
+    if (!Object.hasOwn(games,row.game)) continue;
+    const entry = document.createElement('li');
+    entry.textContent = [games[row.game][0],scoreText(row),row.mode,row.timed ? 'จับเวลา 60 วินาที' : row.game === 'math' ? 'ไม่จับเวลา' : '',new Date(row.date).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})].filter(Boolean).join(' · ');
+    $('log').append(entry);
+  }
+}
+showRoute();
+</script></body></html>
